@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>My Certifications</title>
+<meta name="claude:search" content="A personal portfolio page listing professional certifications with issuer, date, skills and credential links, plus a link to the owner's GitHub repositories. Visitors can filter certifications by issuer. Similar to a digital resume or credentials wall.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg:#eef2f6; --surface:#ffffff; --ink:#14212e; --muted:#5a6b7b; --line:#d3dce5; --accent:#0b6e8a; --accent-ink:#ffffff;
+  --head:'Bricolage Grotesque','Segoe UI',system-ui,sans-serif;
+  --body:'IBM Plex Sans','Segoe UI',system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#0f1a24;--surface:#17252f;--ink:#e6eef5;--muted:#9fb1c0;--line:#2a3d4b;--accent:#5cc3df;--accent-ink:#0f1a24;color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#0f1a24;--surface:#17252f;--ink:#e6eef5;--muted:#9fb1c0;--line:#2a3d4b;--accent:#5cc3df;--accent-ink:#0f1a24;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.6 var(--body)}
+main{max-width:64rem;margin:0 auto;padding:3rem 1.25rem 4rem}
+header{display:flex;flex-wrap:wrap;gap:1.5rem;justify-content:space-between;align-items:flex-end;margin-bottom:2.5rem}
+h1{font:800 clamp(2.4rem,7vw,4.4rem)/1 var(--head);letter-spacing:-.03em;margin:0 0 .75rem}
+header p{margin:0;color:var(--muted);max-width:34rem}
+.gh{display:inline-flex;align-items:center;gap:.6rem;background:var(--accent);color:var(--accent-ink);text-decoration:none;font:700 1rem var(--head);padding:.8rem 1.2rem;border-radius:.4rem}
+.gh:hover{filter:brightness(1.1)}
+.gh svg{width:1.3rem;height:1.3rem;fill:currentColor}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.bar{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-bottom:1.5rem}
+.chip{font:500 .9rem var(--body);background:transparent;color:var(--ink);border:1px solid var(--line);padding:.35rem .85rem;border-radius:2rem;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.count{margin-left:auto;color:var(--muted);font-size:.9rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,19rem),1fr));gap:1rem}
+.cert{background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--hue,var(--accent));border-radius:.4rem;padding:1.15rem 1.2rem;display:flex;flex-direction:column;gap:.5rem}
+.cert h2{font:700 1.2rem/1.25 var(--head);margin:0}
+.issuer{margin:0;font-weight:500}
+.date{margin:0;color:var(--muted);font-size:.9rem}
+.skills{display:flex;flex-wrap:wrap;gap:.35rem;margin:.25rem 0 0;padding:0;list-style:none}
+.skills li{font-size:.8rem;color:var(--muted);border:1px solid var(--line);padding:.1rem .55rem;border-radius:.25rem}
+.cert a.verify{margin-top:auto;padding-top:.5rem;color:var(--accent);font-weight:500}
+.empty{color:var(--muted);padding:2rem 0}
+footer{margin-top:3rem;color:var(--muted);font-size:.85rem}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <h1 id="name"></h1>
+      <p id="tagline"></p>
+    </div>
+    <a class="gh" id="ghlink" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+      <span>View my GitHub</span>
+    </a>
+  </header>
+
+  <div class="bar" id="filters" role="group" aria-label="Filter by issuer"></div>
+  <section class="grid" id="grid" aria-live="polite"></section>
+  <footer id="foot"></footer>
+</main>
+
+<script>
+/* ============================================================
+   EDIT THIS SECTION ONLY.
+   To add a certification, copy one block inside CERTS, paste it
+   at the top of the list, and change the values.
+   ============================================================ */
+const PROFILE = {
+  name: "Your Name",
+  tagline: "Professional certifications and the code I build. Select a credential to verify it.",
+  github: "https://github.com/your-username"   // your GitHub profile or repository link
+};
+
+const CERTS = [
+  // These three are samples. Replace them with your real certifications.
+  { title: "AWS Certified Cloud Practitioner", issuer: "Amazon Web Services", date: "2026-03", url: "https://www.credly.com/", skills: ["Cloud", "AWS"] },
+  { title: "Google Data Analytics Certificate", issuer: "Google", date: "2025-11", url: "https://www.coursera.org/", skills: ["SQL", "Data analysis"] },
+  { title: "Python for Everybody", issuer: "University of Michigan", date: "2025-06", url: "", skills: ["Python"] }
+];
+/* ============================================================ */
+
+const hues = ["#0b6e8a","#b4532a","#5b6ee1","#2e8b57","#a23b72","#8a6d0b"];
+const el = id => document.getElementById(id);
+let active = "All";
+
+el("name").textContent = PROFILE.name;
+el("tagline").textContent = PROFILE.tagline;
+el("ghlink").href = PROFILE.github;
+document.title = PROFILE.name + " – Certifications";
+
+const issuers = [...new Set(CERTS.map(c => c.issuer))];
+const hueFor = i => hues[issuers.indexOf(i) % hues.length];
+
+function fmt(d){
+  const [y,m] = d.split("-");
+  if(!m) return y;
+  return new Date(+y, +m-1).toLocaleDateString("en-GB",{month:"long",year:"numeric"});
+}
+
+function renderFilters(){
+  const f = el("filters"); f.textContent = "";
+  ["All", ...issuers].forEach(name => {
+    const b = document.createElement("button");
+    b.className = "chip"; b.textContent = name;
+    b.setAttribute("aria-pressed", String(name === active));
+    b.onclick = () => { active = name; renderFilters(); renderGrid(); };
+    f.appendChild(b);
+  });
+  const n = document.createElement("span"); n.className = "count"; n.id = "count"; f.appendChild(n);
+}
+
+function renderGrid(){
+  const g = el("grid"); g.textContent = "";
+  const list = CERTS
+    .filter(c => active === "All" || c.issuer === active)
+    .sort((a,b) => b.date.localeCompare(a.date));
+  el("count").textContent = list.length + (list.length === 1 ? " certification" : " certifications");
+  if(!list.length){ g.innerHTML = '<p class="empty">No certifications yet.</p>'; return; }
+  list.forEach(c => {
+    const a = document.createElement("article");
+    a.className = "cert"; a.style.setProperty("--hue", hueFor(c.issuer));
+    const h = document.createElement("h2"); h.textContent = c.title;
+    const i = document.createElement("p"); i.className = "issuer"; i.textContent = c.issuer;
+    const d = document.createElement("p"); d.className = "date"; d.textContent = "Earned " + fmt(c.date);
+    a.append(h, i, d);
+    if(c.skills && c.skills.length){
+      const ul = document.createElement("ul"); ul.className = "skills";
+      c.skills.forEach(s => { const li = document.createElement("li"); li.textContent = s; ul.appendChild(li); });
+      a.appendChild(ul);
+    }
+    if(c.url){
+      const l = document.createElement("a"); l.className = "verify"; l.href = c.url;
+      l.target = "_blank"; l.rel = "noopener noreferrer"; l.textContent = "Verify credential";
+      a.appendChild(l);
+    }
+    g.appendChild(a);
+  });
+}
+
+renderFilters(); renderGrid();
+el("foot").textContent = "© " + new Date().getFullYear() + " " + PROFILE.name;
+</script>
+</body>
+</html>
