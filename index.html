@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gopikrishna K P · Automation & Robotics Engineer</title>
+<meta name="claude:search" content="The personal portfolio of Gopikrishna K P, an automation and robotics engineer, with a hero, selected projects, experience timeline, about, journey, toolkit, education, notes and contact sections. Dark terminal-style look with a light mode. Similar to a robotics engineer's portfolio.">
+<meta name="description" content="Gopikrishna K P, automation and robotics engineer. Embedded systems, ROS, TinyML, a bioinspired snake robot and more.">
+<style>
+:root{--bg:#f7f8fa;--card:#fff;--ink:#12151c;--mute:#5b6473;--line:#dde1e8;--acc:#0a7d6b;--chip:#e8f3f0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#07090d;--card:#0f131a;--ink:#e8ecf3;--mute:#8d97a8;--line:#1e2530;--acc:#3ee0b8;--chip:#10241f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#07090d;--card:#0f131a;--ink:#e8ecf3;--mute:#8d97a8;--line:#1e2530;--acc:#3ee0b8;--chip:#10241f;color-scheme:dark}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.mono{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;gap:18px;align-items:center;padding:12px 20px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);overflow-x:auto;white-space:nowrap}
+nav b{margin-right:auto}nav a{color:var(--mute);font-size:14px}
+section{max-width:1000px;margin:0 auto;padding:72px 20px 8px}
+.hero{padding-top:90px}
+.tag{color:var(--acc);font-size:13px;letter-spacing:.08em}
+h1{font-size:clamp(2.4rem,7vw,4.4rem);line-height:1.05;margin:.3em 0}
+h2{font-size:clamp(1.6rem,4vw,2.2rem);margin:.2em 0 .3em}
+.lead{color:var(--mute);max-width:640px;font-size:1.1rem}
+.btn{display:inline-block;margin:18px 10px 0 0;padding:10px 18px;border-radius:8px;border:1px solid var(--acc);color:var(--acc)}
+.btn.f{background:var(--acc);color:var(--bg)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-top:40px}
+.stat{border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--card)}
+.stat b{display:block;font-size:2rem;color:var(--acc)}.stat span{color:var(--mute);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:20px}
+.card{border:1px solid var(--line);border-radius:14px;padding:20px;background:var(--card)}
+.card h3{margin:.2em 0}.card p{color:var(--mute);margin:.4em 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chips i{font-style:normal;font-size:12px;padding:3px 10px;border-radius:99px;background:var(--chip);color:var(--acc)}
+.big{grid-column:1/-1}
+.tl{border-left:2px solid var(--line);margin-left:6px;padding-left:22px}
+.tl div{position:relative;margin-bottom:28px}
+.tl div::before{content:"";position:absolute;left:-29px;top:8px;width:12px;height:12px;border-radius:50%;background:var(--acc)}
+.tl small{color:var(--mute)}.tl h3{margin:.1em 0}.tl p{margin:.3em 0;color:var(--mute)}
+footer{max-width:1000px;margin:60px auto 0;padding:24px 20px 60px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+.todo{outline:1px dashed var(--acc);outline-offset:2px}
+[contenteditable]:hover,[contenteditable]:focus{outline:1px dashed var(--acc);outline-offset:2px}
+.repo{position:relative;display:flex;flex-direction:column;overflow:hidden;transition:transform .2s,border-color .2s,box-shadow .2s}
+.repo::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:linear-gradient(90deg,var(--acc),#6aa7ff)}
+.repo:hover{transform:translateY(-4px);border-color:var(--acc);box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.repo .ic{font-size:30px;line-height:1;margin-bottom:6px}
+.repo h3 a{color:var(--ink)}
+.repo .go{margin-top:auto;padding-top:16px}
+.repo .go a{display:inline-block;padding:8px 14px;border:1px solid var(--acc);border-radius:8px;font-weight:600;font-size:14px}
+.repo .go a:hover{background:var(--acc);color:var(--bg);text-decoration:none}
+.link{display:inline-block;margin-top:12px;font-weight:600;font-size:14px}
+#bar{display:none;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));gap:10px;align-items:center;padding:10px 16px;border-radius:12px;background:var(--card);border:1px solid var(--acc);z-index:9;font-size:14px}
+#bar button,#lg button{background:var(--acc);color:var(--bg);border:0;border-radius:8px;padding:8px 14px;font:inherit;cursor:pointer}
+#bar button.g{background:none;color:var(--acc);border:1px solid var(--acc)}
+#lg{display:none;position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.6);align-items:center;justify-content:center}
+#lg div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;width:min(340px,90vw);display:grid;gap:10px}
+#lg input{padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit}
+</style>
+</head>
+<body>
+<nav><b class="mono">gopikrishna@lab:~$</b><a href="#work">Work</a><a href="#experience">Experience</a><a href="#about">About</a><a href="#journey">Journey</a><a href="#toolkit">Toolkit</a><a href="#github">GitHub</a><a href="#notes">Outreach</a><a href="#contact">Contact</a><a href="#" id="lk">🔒 Login</a></nav>
+
+<section class="hero" id="top">
+<div class="tag mono">GOPIKRISHNA K P · AUTOMATION & ROBOTICS ENGINEER</div>
+<h1>I build robots that sense and move.</h1>
+<p class="lead">From a low-cost social robot to a bioinspired snake, TinyML gas detection and TurtleBot swarms. I work across embedded systems, ROS, computer vision and control, and I like turning a rough idea into hardware that runs.</p>
+<a class="btn f" href="#work">See what I’ve built →</a><a class="btn" href="#journey">My journey</a><a class="btn" href="resume.pdf">Résumé ↗</a>
+<div class="stats">
+<div class="stat"><b>8.78</b><span>GPA, B.Tech Automation & Robotics</span></div>
+<div class="stat"><b>3</b><span>Internships completed</span></div>
+<div class="stat"><b>5</b><span>Robotics and ML projects</span></div>
+<div class="stat"><b>4</b><span>Languages spoken</span></div>
+</div>
+</section>
+
+<section id="work">
+<div class="tag mono">SELECTED WORK</div><h2>Systems I’ve built end to end</h2>
+<p class="lead">Case studies first: what the system is, what you built, what broke and how you fixed it.</p>
+<div class="grid">
+<div class="card big"><div class="tag mono">SIMULATION · 2026</div><h3>Humanoid warehouse in CoppeliaSim</h3><p>Picker robots, flow racks, a sorter and roll cages, scripted in Python and run in CoppeliaSim.</p><div class="chips"><i>CoppeliaSim</i><i>Python</i><i>Robotics</i></div><a class="link" href="https://github.com/gopikrishna123456789/Warehouse-Simulation">View code on GitHub →</a></div>
+
+
+<div class="card big"><div class="tag mono">FINAL YEAR PROJECT · 2025–26</div><h3>Bioinspired robotic snake</h3><p>A modular snake robot inspired by how real snakes move. It is designed for sidewinding, lateral undulation and rectilinear motion to adapt to rough terrain. Dynamic modelling, 3D design and control algorithms come together in MATLAB and ROS, with 3D-printed segments driven by servos.</p><div class="chips"><i>MATLAB</i><i>ROS 2 Humble</i><i>SolidWorks</i><i>Gazebo</i><i>Control systems</i></div><a class="link" href="https://github.com/gopikrishna123456789/PAAMB-Bioinspired-Robotic-Snake-for-Pipeline-Surveillance">View code on GitHub →</a></div>
+<div class="card"><div class="tag mono">TINYML · 2026</div><h3>Gas leakage detection with Edge Impulse</h3><p>Collected, labelled and trained sensor data from an Arduino/ESP32, then deployed a lightweight model for real-time, on-device leak detection.</p><div class="chips"><i>Edge Impulse</i><i>ESP32</i><i>TinyML</i></div></div>
+<div class="card"><div class="tag mono">ROS · 2024–25</div><h3>Swarm robotics with TurtleBot</h3><p>A swarm coordination algorithm that lets several robots work together around obstacles and adapt their tasks in real time.</p><div class="chips"><i>ROS</i><i>Python</i><i>Swarm algorithms</i></div><a class="link" href="https://github.com/gopikrishna123456789/tortoisebot_swarm-robot">View code on GitHub →</a></div>
+<div class="card"><div class="tag mono">EMBEDDED · 2023</div><h3>Budget-friendly social robot</h3><p>A low-cost robot that responds to people using sensors and servos, built to be modular and practical for education and assistive use.</p><div class="chips"><i>ESP32</i><i>Servos</i><i>Ultrasonic</i><i>Camera module</i></div></div>
+<div class="card"><div class="tag mono">VISION · 2023</div><h3>Object detection with TensorFlow</h3><p>A real-time detector trained on a custom dataset and built for robotics applications.</p><div class="chips"><i>Python</i><i>TensorFlow</i><i>OpenCV</i></div></div>
+</div>
+
+</section>
+
+<section id="experience">
+<div class="tag mono">EXPERIENCE</div><h2>Where I’ve worked</h2>
+<div class="tl">
+<div><small class="mono">APR 2025</small><h3>Python with Data Analysis Intern · Hexcent</h3><p>Python fundamentals, data cleaning and analysis with Pandas and NumPy, visualisation with Matplotlib and Seaborn, and exploratory data analysis on real datasets.</p><div class="chips"><i>Python</i><i>Pandas</i><i>NumPy</i><i>Seaborn</i></div></div>
+<div><small class="mono">JAN – FEB 2025</small><h3>Embedded Systems Intern · Evolve Robotics</h3><p>Programmed microcontrollers in C and Python with Proteus simulation, interfaced sensors and actuators, and built an IoT temperature monitoring system with cloud integration and data visualisation.</p><div class="chips"><i>C</i><i>Python</i><i>Proteus</i><i>IoT</i></div></div>
+<div><small class="mono">DEC 2023 – JAN 2024</small><h3>Intern · Wipro Ltd and Corizo</h3><p>Embedded software and IoT applications, machine learning basics and an industry project on flight crew attendance monitoring using facial and voice recognition and predictive analytics.</p><div class="chips"><i>IoT</i><i>Machine learning</i></div></div>
+</div>
+<h3>Publications</h3>
+<div class="grid"><div class="card"><div class="tag mono">RESEARCH PAPER · 2025</div><b>Integrating Participatory Approaches for Rural Development</b><p>A case study of Harirampura Village, Rajasthan. <a href="https://www.researchgate.net/publication/397819420_Integrating_Participatory_Approaches_for_Rural_Development_A_Case_Study_of_Harirampura_Village_Rajasthan">Read on ResearchGate ↗</a></p></div><div class="card"><div class="tag mono">PRESENTED · ICEAT 2026</div><b>AI-Powered Surgical Robotics for Enhanced Precision and Safety</b><p>Presented at the 8th International Conference on Engineering & Advancement in Technology 2026, Malla Reddy College of Engineering, Secunderabad (26–27 June 2026), organised with Samarkand State University, Uzbekistan. <a href="certificate-iceat-2026.png" target="_blank" rel="noopener">View certificate ↗</a></p></div></div>
+</section>
+
+<section id="about">
+<div class="tag mono">ABOUT</div><h2>How I got into this.</h2>
+<p class="lead">I’m an automation and robotics engineer from Chalakudy, Kerala, with a B.Tech from Amrita Vishwa Vidyapeetham. I’m drawn to robots that need electronics, software and mechanics to work together: embedded firmware, ROS, computer vision and machine learning on small devices. I also care about security, with ethical hacking training behind me, and about applying engineering to real community problems.</p>
+<div class="chips mono"><i>▸ STUDYING AT UCD</i><i>▸ BASED IN DUBLIN</i><i>▸ OPEN TO INTERNSHIPS</i></div>
+</section>
+
+<section id="journey">
+<div class="tag mono">THE JOURNEY</div><h2>Years of tinkering, one layer at a time</h2>
+<div class="tl">
+<div><small class="mono">2018 – 2022</small><h3>School in Kerala</h3><p>Shree Sai Vidya Peedhom, Anthikad (92.2%), then K.E. School, Mannanam, studying Physics, Chemistry and Biology.</p></div>
+<div><small class="mono">2022 – 2026</small><h3>B.Tech, Automation & Robotics · Amrita</h3><p>Control systems, embedded systems, industrial automation, AI/ML, mechatronics and sensors. GPA 8.78/10.</p></div>
+<div><small class="mono">2023</small><h3>First robots</h3><p>A budget-friendly social robot on ESP32 and a TensorFlow object detector.</p></div>
+<div><small class="mono">2024 – 2025</small><h3>Swarms, internships and outreach</h3><p>TurtleBot swarm algorithms, three internships, the Amrita Live-in-Labs rural development programme, and an Arduino workshop for school students.</p></div>
+<div><small class="mono">2025 – 2026</small><h3>Final-year snake robot</h3><p>A modular bioinspired snake robot with three gaits, plus a TinyML gas leak detector.</p></div>
+</div>
+</section>
+
+<section id="toolkit">
+<div class="tag mono">TOOLKIT</div><h2>What I work with</h2>
+<div class="grid">
+<div class="card"><b>SIMULATION</b><div class="chips"><i>Gazebo</i><i>CoppeliaSim</i><i>Webots</i><i>MATLAB</i><i>Proteus</i><i>KUKA Sim</i></div></div>
+<div class="card"><b>SOFTWARE</b><div class="chips"><i>Python</i><i>C++</i><i>C</i><i>ROS 2</i><i>OpenCV</i><i>TensorFlow</i></div></div>
+<div class="card"><b>EMBEDDED & DESIGN</b><div class="chips"><i>ESP32</i><i>Arduino</i><i>Edge Impulse</i><i>SolidWorks</i><i>AutoCAD</i><i>IoT</i></div></div>
+<div class="card"><b>INDUSTRIAL ROBOTICS</b><p>Hands-on experience with KUKA robot programming and KUKA Sim for simulating and testing robot programs.</p><div class="chips"><i>KUKA programming</i><i>KUKA Sim</i></div></div>
+<div class="card"><b>DATA & SECURITY</b><div class="chips"><i>Pandas</i><i>NumPy</i><i>Data analysis</i><i>Ethical hacking</i></div></div>
+<div class="card"><b>EDUCATION</b><p>B.Tech, Automation & Robotics Engineering. Amrita Vishwa Vidyapeetham, Amritapuri, 2022 – 2026, GPA 8.78/10.</p></div>
+<div class="card"><b>CERTIFICATIONS</b><h3>Agentic AI for Product Owners: Strategy &amp; Solutions</h3><p>Certificate of completion, Dec 2026 · 1.5 hours · Instructors: Vivian Aranha, School of AI.</p><p><a href="https://ude.my/UC-81b73c10-3f8d-4127-ba80-23886ffa26fc">Verify certificate ↗</a></p><div class="chips"><i>Agentic AI</i><i>Product strategy</i></div></div>
+<div class="card"><b>CERTIFICATIONS</b><h3>Chatbot for Beginners: Create an AI Chatbot without Coding</h3><p>Certificate of completion, Dec 2026 · 37 minutes · Instructor: Lawal Ridwan. A hands-on introduction to designing and launching an AI chatbot using no-code tools.</p><p><a href="https://ude.my/UC-7e3b3927-d9b4-4adb-b2b9-54bedddfd4ce">Verify certificate ↗</a></p><div class="chips"><i>AI chatbots</i><i>No-code</i></div></div>
+<div class="card"><b>CERTIFICATIONS</b><h3>ROS Demystified: A Beginner’s Roadmap</h3><p>Certificate of completion, Jan 2025 · 4.5 hours · Instructor: Prag Robotics. A beginner’s path into the Robot Operating System, from how ROS is organised to building and running your first robot applications.</p><p><a href="https://ude.my/UC-229ea597-1ae9-48ee-9bbd-04e06a153249">Verify certificate ↗</a></p><div class="chips"><i>ROS</i><i>Robotics</i></div></div>
+<div class="card"><b>MORE CERTIFICATIONS</b><p>Cyber Samurai Program in Cyber Defence (ethical hacking), IIT Jodhpur TISC with WhizHack, Dec 2022 – Jan 2023 <a href="certificate-cyber-samurai.pdf" target="_blank" rel="noopener">View certificate ↗</a><br>Machine Learning and Data Science, Corizo (2023)</p></div>
+<div class="card"><b>LANGUAGES</b><div class="chips"><i>Malayalam (native)</i><i>English (fluent)</i><i>Hindi</i><i>Tamil</i></div></div>
+</div>
+</section>
+
+<section id="github">
+<div class="tag mono">OPEN SOURCE</div><h2>GitHub repositories</h2>
+<p class="lead">Real code, open on GitHub. Every card links straight to its repository.</p>
+<div class="grid">
+<div class="card repo"><div class="ic">🐍</div><div class="tag mono">ROBOTICS · C++</div><h3><a href="https://github.com/gopikrishna123456789/PAAMB-Bioinspired-Robotic-Snake-for-Pipeline-Surveillance">PAAMB snake robot</a></h3><p>A 7-joint bioinspired snake robot for pipeline inspection: ESP32 serpenoid gaits, an FEA-validated 3D-printed design, and a live YOLOv8/TFLite defect detection dashboard (mAP@50 83%).</p><div class="chips"><i>ESP32</i><i>TFLite</i><i>YOLOv8</i><i>FEA</i></div><div class="go"><a href="https://github.com/gopikrishna123456789/PAAMB-Bioinspired-Robotic-Snake-for-Pipeline-Surveillance">View on GitHub →</a></div></div>
+<div class="card repo"><div class="ic">🏭</div><div class="tag mono">SIMULATION · PYTHON</div><h3><a href="https://github.com/gopikrishna123456789/Warehouse-Simulation">Humanoid warehouse simulation</a></h3><p>A fully scripted CoppeliaSim warehouse where humanoid robots pick, sort, carry and stack totes. Carriers plan routes with A* on an obstacle grid, re-plan around new obstacles and yield to each other.</p><div class="chips"><i>CoppeliaSim</i><i>A* planning</i><i>ZeroMQ API</i></div><div class="go"><a href="https://github.com/gopikrishna123456789/Warehouse-Simulation">View on GitHub →</a></div></div>
+<div class="card repo"><div class="ic">🌊</div><div class="tag mono">MACHINE LEARNING · PYTHON</div><h3><a href="https://github.com/gopikrishna123456789/marine-litter-ai">Irish beach litter hotspot predictor</a></h3><p>A Flask ML backend with a map frontend, built on real EMODnet/OSPAR beach surveys plus wind, rain and wave history. It forecasts hotspots, explains each prediction and plans cleanup crews.</p><div class="chips"><i>Flask</i><i>Machine learning</i><i>Google Maps</i><i>Open-Meteo</i></div><div class="go"><a href="https://github.com/gopikrishna123456789/marine-litter-ai">View on GitHub →</a></div></div>
+<div class="card repo"><div class="ic">🐢</div><div class="tag mono">ROS 2 · SWARM</div><h3><a href="https://github.com/gopikrishna123456789/tortoisebot_swarm-robot">TortoiseBot swarm robot</a></h3><p>ROS 2 Humble workspace for the open-source TortoiseBot mobile robot, with teleoperation, mapping, navigation and Gazebo simulation, used as the base for swarm experiments.</p><div class="chips"><i>ROS 2 Humble</i><i>Gazebo</i><i>Nav2</i><i>Fork</i></div><div class="go"><a href="https://github.com/gopikrishna123456789/tortoisebot_swarm-robot">View on GitHub →</a></div></div>
+<div class="card repo"><div class="ic">🧠</div><div class="tag mono">DEEP LEARNING · NOTEBOOK</div><h3><a href="https://github.com/gopikrishna123456789/DDPM">DDPM</a></h3><p>Deep learning experiments with denoising diffusion probabilistic models, in a Jupyter Notebook.</p><div class="chips"><i>Jupyter</i><i>Diffusion models</i></div><div class="go"><a href="https://github.com/gopikrishna123456789/DDPM">View on GitHub →</a></div></div>
+</div>
+<p><a href="https://github.com/gopikrishna123456789?tab=repositories">View all on GitHub ↗</a></p>
+</section>
+
+<section id="notes">
+<div class="tag mono">OUTREACH & COMMUNITY</div><h2>Beyond the lab</h2>
+<div class="grid">
+<div class="card"><small class="mono">AMRITA LIVE-IN-LABS</small><h3>Rural development programme</h3><p>Lived in a village for an extended stay and ran household surveys, focus groups and stakeholder interviews. Used human-centred design to propose a Jivamritam-based water filtration system and health awareness programmes, and presented a village development report.</p></div>
+<div class="card"><small class="mono">STUDENT SOCIAL RESPONSIBILITY</small><h3>Arduino workshop for schools</h3><p>Taught 8th to 10th graders at Sree Narayana Public School, Kappilmekku, with LED, radar, alarm and moisture sensor projects, group activities and a live robotic car demo.</p></div>
+</div>
+</section>
+
+<section id="contact">
+<div class="tag mono">CONTACT</div><h2>Have a problem worth thinking about?</h2>
+<p class="lead">Building something with robots, embedded systems, ROS or ML? I’d love to hear about it. Email me at <a href="mailto:gkkp17@gmail.com">gkkp17@gmail.com</a>.</p>
+<a class="btn f" href="mailto:gkkp17@gmail.com">Email me</a><a class="btn" href="https://www.linkedin.com/">LinkedIn ↗</a><a class="btn" href="https://github.com/gopikrishna123456789">GitHub ↗</a>
+</section>
+
+<footer class="mono">© 2026 GOPIKRISHNA K P · AUTOMATION & ROBOTICS ENGINEER · <a href="mailto:gkkp17@gmail.com">gkkp17@gmail.com</a></footer>
+<div id="bar"><span>Edit mode: click any text to change it</span><button id="sv">Save</button><button class="g" id="rs">Reset</button></div>
+<div id="lg"><div><b>Admin login</b><input id="u" placeholder="Username" autocomplete="off"><input id="p" type="password" placeholder="Password"><small id="er" style="color:#e5484d"></small><button id="go">Log in</button><button class="g" id="cx" style="background:none;color:var(--acc);border:1px solid var(--acc)">Cancel</button></div></div>
+<script>
+(function(){
+var K='portfolio-edits',U='Admin@123',P='pass',on=false;
+var $=function(i){return document.getElementById(i)};
+var secs=function(){return Array.prototype.slice.call(document.querySelectorAll('section'))};
+try{var s=JSON.parse(localStorage.getItem(K)||'null');if(s&&s.length===secs().length)secs().forEach(function(e,i){e.innerHTML=s[i]})}catch(e){}
+var sel='h1,h2,h3,p,small,.tag,b,span,i,li';
+function setEdit(v){on=v;secs().forEach(function(sc){sc.querySelectorAll(sel).forEach(function(n){if(v)n.setAttribute('contenteditable','true');else n.removeAttribute('contenteditable')})});$('bar').style.display=v?'flex':'none';$('lk').textContent=v?'🔓 Log out':'🔒 Login'}
+$('lk').onclick=function(e){e.preventDefault();if(on){setEdit(false)}else{$('er').textContent='';$('lg').style.display='flex';$('u').focus()}};
+$('cx').onclick=function(){$('lg').style.display='none'};
+$('go').onclick=function(){if($('u').value===U&&$('p').value===P){$('lg').style.display='none';$('u').value=$('p').value='';setEdit(true)}else{$('er').textContent='Wrong username or password.'}};
+$('sv').onclick=function(){setEdit(false);try{localStorage.setItem(K,JSON.stringify(secs().map(function(e){return e.innerHTML})));$('lk').textContent='✅ Saved'}catch(e){}setTimeout(function(){$('lk').textContent='🔒 Login'},1500)};
+$('rs').onclick=function(){try{localStorage.removeItem(K)}catch(e){}location.reload()};
+})();
+</script>
+<script>
+(function(){var g=document.getElementById('repos');if(!g)return;
+var U='gopikrishna123456789';
+fetch('https://api.github.com/users/'+U+'/repos?per_page=100&sort=updated').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
+if(!d.length)throw 0;g.innerHTML='';
+d.forEach(function(r){var c=document.createElement('div');c.className='card';
+var t=document.createElement('h3');var a=document.createElement('a');a.href=r.html_url;a.textContent=r.name;t.appendChild(a);
+var p=document.createElement('p');p.textContent=r.description||'No description yet.';
+c.appendChild(t);c.appendChild(p);
+var ch=document.createElement('div');ch.className='chips';
+if(r.language){var i=document.createElement('i');i.textContent=r.language;ch.appendChild(i)}
+if(r.fork){var f=document.createElement('i');f.textContent='Fork';ch.appendChild(f)}
+c.appendChild(ch);g.appendChild(c)})
+}).catch(function(){g.innerHTML='<div class="card"><p>Repositories load automatically once the site is hosted on GitHub Pages. <a href="https://github.com/'+U+'?tab=repositories">Open my GitHub ↗</a></p></div>'})})();
+</script>
+</body>
+</html>
